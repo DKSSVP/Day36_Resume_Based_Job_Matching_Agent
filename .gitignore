@@ -1,0 +1,31 @@
+# Environment variables and secrets
+.env
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Logs
+logs/
+*.log
+
+# Uploaded resumes and generated results
+uploads/*
+!uploads/.gitkeep
+results/*
+!results/.gitkeep
+
+# IDE
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# images and documents
+*.png
+*.docx

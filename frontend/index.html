@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered resume-based job discovery and matching platform">
+    <title>ResumeMatch AI | Job Matching Agent</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">R</div>
+                <div>
+                    <h2>ResumeMatch</h2>
+                    <span>AI JOB AGENT</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#upload-section" class="nav-link">
+                    <span>↑</span> Upload Resume
+                </a>
+
+                <a href="#results-section" class="nav-link">
+                    <span>◎</span> Job Matches
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="agent-status">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>AI Agent</strong>
+                        <small>Ready to analyze</small>
+                    </div>
+                </div>
+
+                <p>Day 36 Project</p>
+                <small>Resume-Based Job Matching Agent</small>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="dashboard">
+
+            <!-- HEADER -->
+            <header class="top-header">
+
+                <div>
+                    <p class="eyebrow">AI RECRUITMENT PLATFORM</p>
+                    <h1>Resume-Based Job Matching</h1>
+                    <p class="header-description">
+                        Discover relevant opportunities based on your resume.
+                    </p>
+                </div>
+
+                <div class="header-status">
+                    <span class="status-dot"></span>
+                    System Online
+                </div>
+
+            </header>
+
+
+            <!-- SUMMARY CARDS -->
+            <section class="summary-grid">
+
+                <div class="summary-card">
+                    <div class="card-icon purple">▤</div>
+                    <p>Resume Status</p>
+                    <h2 id="resume-status">Not Uploaded</h2>
+                    <small>Your candidate profile</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon blue">⌕</div>
+                    <p>Jobs Discovered</p>
+                    <h2 id="jobs-count">0</h2>
+                    <small>Across supported portals</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon green">◎</div>
+                    <p>Jobs Evaluated</p>
+                    <h2 id="matches-count">0</h2>
+                    <small>AI-evaluated opportunities</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon orange">★</div>
+                    <p>Best Match</p>
+                    <h2 id="best-match">--</h2>
+                    <small>Highest matching score</small>
+                </div>
+
+            </section>
+
+
+            <!-- UPLOAD SECTION -->
+            <section class="content-panel upload-panel" id="upload-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STEP 01</p>
+                        <h2>Upload Your Resume</h2>
+                        <p>Our AI agent will extract your profile and discover suitable jobs.</p>
+                    </div>
+                </div>
+
+                <form id="resume-form">
+
+                    <label for="resume-file" class="upload-area" id="upload-area">
+
+                        <div class="upload-icon">↑</div>
+
+                        <h3>Upload your resume</h3>
+
+                        <p>
+                            Drag and drop your resume here or
+                            <span>browse files</span>
+                        </p>
+
+                        <small>Supported formats: PDF, DOCX · Maximum size: 5 MB</small>
+
+                        <input
+                            type="file"
+                            id="resume-file"
+                            accept=".pdf,.docx"
+                            hidden
+                            required
+                        >
+
+                    </label>
+
+                    <div class="selected-file" id="selected-file">
+                        <span id="file-name"></span>
+                        <button type="button" id="remove-file">Remove</button>
+                    </div>
+
+                    <button type="submit" class="primary-button" id="analyze-button">
+                        Analyze Resume & Find Jobs
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="progress-area hidden" id="progress-area">
+                    <div class="spinner"></div>
+                    <div>
+                        <strong>AI Agent is working...</strong>
+                        <p id="progress-message">
+                            Processing your resume.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="message-area hidden" id="message-area"></div>
+
+            </section>
+
+
+            <!-- CANDIDATE PROFILE -->
+            <section class="content-panel hidden" id="profile-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STEP 02</p>
+                        <h2>Extracted Candidate Profile</h2>
+                        <p>Information identified from your resume using AI.</p>
+                    </div>
+                </div>
+
+                <div class="profile-grid">
+
+                    <div class="profile-item">
+                        <small>Candidate Name</small>
+                        <strong id="candidate-name">--</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <small>Current Role</small>
+                        <strong id="candidate-role">--</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <small>Experience</small>
+                        <strong id="candidate-experience">--</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <small>Location</small>
+                        <strong id="candidate-location">--</strong>
+                    </div>
+
+                </div>
+
+                <div class="profile-details">
+                    <h3>Technical Skills</h3>
+                    <div class="skill-list" id="candidate-skills"></div>
+                </div>
+
+                <div class="profile-details">
+                    <h3>Preferred Job Roles</h3>
+                    <div class="skill-list" id="candidate-roles"></div>
+                </div>
+
+            </section>
+
+
+            <!-- JOB SOURCE STATUS -->
+            <section class="content-panel hidden" id="sources-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STEP 03</p>
+                        <h2>Job Discovery Sources</h2>
+                        <p>Discovery status from the configured job portals.</p>
+                    </div>
+                </div>
+
+                <div class="source-grid">
+
+                    <div class="source-card">
+                        <div class="source-logo naukri-logo">N</div>
+                        <div>
+                            <h3>Naukri</h3>
+                            <p id="naukri-status">Waiting for search</p>
+                        </div>
+                    </div>
+
+                    <div class="source-card">
+                        <div class="source-logo linkedin-logo">in</div>
+                        <div>
+                            <h3>LinkedIn</h3>
+                            <p id="linkedin-status">Waiting for search</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- JOB RESULTS -->
+            <section class="content-panel hidden" id="results-section">
+
+                <div class="section-heading results-heading">
+                    <div>
+                        <p class="eyebrow">STEP 04</p>
+                        <h2>AI-Ranked Job Matches</h2>
+                        <p>Opportunities ranked according to your resume.</p>
+                    </div>
+                </div>
+
+                <div id="job-results" class="job-results"></div>
+
+                <div id="empty-results" class="empty-results hidden">
+                    <h3>No matching jobs found</h3>
+                    <p>There were no accessible vacancies to evaluate.</p>
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <p>ResumeMatch AI · Day 36 · Autonomous Resume-Based Job Matching Agent</p>
+                <p>Powered by OpenRouter and Context.dev</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="/script.js"></script>
+
+</body>
+</html>
